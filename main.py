@@ -21,13 +21,18 @@ BEATS = (
 
 ENTRY = " ".join(BEATS)
 
+# Bounty limit: a single text message of at most 120 characters.
+MAX_CHARS = 120
+
 
 def validate(entry: str) -> str:
     """Enforce the bounty limits: one line, 1-120 characters."""
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
-    if not 1 <= len(entry) <= 120:
-        raise ValueError(f"entry is {len(entry)} characters, limit is 120")
+    if not 1 <= len(entry) <= MAX_CHARS:
+        raise ValueError(
+            f"entry is {len(entry)} characters, limit is {MAX_CHARS}"
+        )
     return entry
 
 
